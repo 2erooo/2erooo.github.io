@@ -44,7 +44,7 @@
         document.getElementById('radio-description-zh').textContent = descriptions[channel].zh;
         document.getElementById('radio-description-en').textContent = descriptions[channel].en;
         const available = Boolean(selectedByChannel[channel]);
-        document.getElementById('radio-episodes').setAttribute('aria-label', `${tab.textContent.trim().split('结构')[0].split('留白')[0].split('平衡')[0].trim()} 节目`);
+        document.getElementById('radio-episodes').setAttribute('aria-label', `${tab.querySelector('.tab-name')?.textContent || tab.textContent.trim().split('结构')[0].split('留白')[0].split('平衡')[0].trim()} 节目`);
         episodes.forEach(item => { item.parentElement.hidden = item.dataset.channel !== channel; });
         document.getElementById('radio-episodes').hidden = !available;
         document.getElementById('radio-player').hidden = !available;
