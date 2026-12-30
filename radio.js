@@ -18,8 +18,29 @@
     const episodes = [...document.querySelectorAll('.radio-episode')];
     const panel = document.getElementById('radio-panel');
     const frame = document.getElementById('radio-frame');
+    const episodeList = document.getElementById('radio-episodes');
+    const scrollHint = document.getElementById('radio-scroll-hint');
     let selectedProgram = '3731920185';
     const selectedByChannel = { neutral: '3731920185', negative: '3058668016', positive: '2517928884' };
+
+    function updateScrollHint() {
+        const overflow = !episodeList.hidden && episodeList.scrollHeight > episodeList.clientHeight + 1;
+        scrollHint.hidden = !overflow;
+        if (overflow) {
+            episodeList.setAttribute('aria-describedby', scrollHint.id);
+            episodeList.tabIndex = 0;
+        } else {
+            episodeList.removeAttribute('aria-describedby');
+            episodeList.removeAttribute('tabindex');
+        }
+    }
+
+    function revealEpisode(episode) {
+        const item = episode.getBoundingClientRect();
+        const viewport = episodeList.getBoundingClientRect();
+        if (item.top < viewport.top) episodeList.scrollTop += item.top - viewport.top;
+        else if (item.bottom > viewport.bottom) episodeList.scrollTop += item.bottom - viewport.bottom;
+    }
 
     function selectProgram(id) {
         const episode = episodes.find(item => item.dataset.program === id);
@@ -31,6 +52,7 @@
         if (frame.getAttribute('src') !== url) frame.src = url;
         frame.title = `${episode.querySelector('strong').textContent} 网易云音频播放器`;
         document.getElementById('radio-source').href = `https://music.163.com/program?id=${id}`;
+        revealEpisode(episode);
     }
 
     function selectChannel(tab) {
@@ -49,6 +71,8 @@
         document.getElementById('radio-episodes').hidden = !available;
         document.getElementById('radio-player').hidden = !available;
         document.getElementById('radio-empty').hidden = available;
+        episodeList.scrollTop = 0;
+        updateScrollHint();
         if (available) selectProgram(selectedByChannel[channel]);
         else frame.removeAttribute('src');
     }
@@ -67,4 +91,6 @@
         });
     });
     episodes.forEach(episode => episode.addEventListener('click', () => selectProgram(episode.dataset.program)));
+    window.addEventListener('resize', updateScrollHint);
+    updateScrollHint();
 })();

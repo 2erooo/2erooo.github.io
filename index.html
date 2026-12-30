@@ -56,12 +56,12 @@
         .radio { border-top: 1px solid var(--ink); padding: 24px 0 clamp(78px, 11vw, 150px); scroll-margin-top: 24px; }
         .radio-heading { margin-bottom: 46px; }
         .radio-tabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--ink); }
-        .radio-tab { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; border: 0; border-right: 1px solid var(--line); padding: 24px clamp(12px, 2.1vw, 32px) 25px; background: transparent; cursor: pointer; text-align: left; }
+        .radio-tab { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; border: 0; border-right: 1px solid var(--line); padding: 17px clamp(12px, 2.1vw, 32px) 18px; background: transparent; cursor: pointer; text-align: left; }
         .radio-tab:first-child { padding-left: 0; }
         .radio-tab:last-child { border-right: 0; }
         .tab-num { font-family: var(--mono); font-size: 11px; color: var(--dim); }
-        .space-mark { position: relative; display: block; width: 90px; height: 78px; margin: 17px 0 25px; color: var(--ink); }
-        .space-mark::before { content: ""; position: absolute; width: 50px; height: 50px; top: 14px; left: 0; border: 1px solid currentColor; border-radius: 50%; box-sizing: border-box; }
+        .space-mark { position: relative; display: block; width: 72px; height: 45px; margin: 7px 0 10px; color: var(--ink); }
+        .space-mark::before { content: ""; position: absolute; width: 40px; height: 40px; top: 3px; left: 0; border: 1px solid currentColor; border-radius: 50%; box-sizing: border-box; }
         .space-mark.positive::before { background: currentColor; }
         .space-mark.neutral::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
         .space-mark.negative::before { background: transparent; }
@@ -69,13 +69,14 @@
         .radio-tab:first-child[aria-selected="true"] { background: linear-gradient(to right,#dfe2d8 0 100%); padding-left: 15px; }
         .radio-tab[aria-selected="true"] .space-mark { color: var(--accent); }
         .radio-tab[aria-selected="true"]::after { content: ""; position: absolute; height: 3px; background: var(--accent); bottom: 0; left: 0; right: 0; }
-        .tab-name { display: block; font-size: clamp(15px, 1.9vw, 26px); font-weight: 500; letter-spacing: -.055em; line-height: 1.1; }
+        .tab-name { display: block; font-size: clamp(15px, 1.6vw, 22px); font-weight: 500; letter-spacing: -.055em; line-height: 1.1; }
         .radio-tab small { display: block; font-size: 12px; font-weight: 400; color: var(--dim); }
         .radio-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: clamp(30px, 8vw, 112px); padding-top: 44px; }
         .radio-description p { margin: 0; max-width: 28em; font-size: 16px; line-height: 1.9; }
         .radio-description .radio-en { font-size: 13px; color: var(--dim); margin-top: 20px; line-height: 1.6; }
         .radio-listening { min-width: 0; }
-        .radio-episodes { margin: 0; padding: 0; list-style: none; }
+        .radio-episodes { margin: 0; padding: 0 8px 0 0; list-style: none; max-height: 295px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+        .radio-scroll-hint { margin: 10px 0 0; font-family: var(--face); font-size: 12px; color: var(--dim); }
         .radio-episode { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border: 0; border-bottom: 1px solid var(--line); padding: 16px 2px 14px; background: transparent; text-align: left; cursor: pointer; }
         .radio-episodes li:first-child .radio-episode { padding-top: 0; }
         .radio-episode strong { font-weight: 500; font-size: 16px; line-height: 1.3; letter-spacing: -.025em; }
@@ -92,17 +93,25 @@
         .radio [hidden] { display: none !important; }
         .intro { border-top: 1px solid var(--ink); padding: 24px 0 clamp(75px, 10vw, 140px); }
         .intro .section-header { margin-bottom: 50px; }
-        .intro-spread { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); column-gap: clamp(42px, 12vw, 180px); align-items: start; }
-        .intro p { margin: 0 0 26px; font-size: 19px; line-height: 1.85; letter-spacing: .035em; }
+        .intro-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(42px, 12vw, 180px); row-gap: 24px; align-items: start; }
+        .intro-zh, .intro .en { display: contents; }
+        .intro-zh > * { grid-column: 1; }
+        .intro .en > * { grid-column: 2; }
+        .intro-spread .language-label { grid-row: 1; margin-bottom: 0; }
+        .intro-spread p:nth-of-type(1) { grid-row: 2; }
+        .intro-spread p:nth-of-type(2) { grid-row: 3; }
+        .intro-spread p:nth-of-type(3) { grid-row: 4; }
+        .intro p { margin: 0; font-size: 17px; line-height: 1.75; letter-spacing: .015em; }
         .intro p:last-child { margin-bottom: 0; }
-        .intro .en { font-size: 16px; line-height: 1.65; color: var(--dim); padding-top: 3px; }
+        .intro .en { color: var(--ink); }
+        .intro .en p { letter-spacing: 0; }
         .language-label { display: block; margin-bottom: 16px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
         .contact { border-top: 1px solid var(--ink); padding: 24px 0 75px;}
         .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 8vw, 100px); margin-top: 46px; }
         .contact-links { display: grid; }
         .contact-links a { width: fit-content; font-size: 18px; text-decoration: none; font-weight: 500; letter-spacing: -.02em; }
         .contact-links .handle { font-family: var(--mono); font-size: 12px; color: var(--dim); margin: 4px 0 19px; word-break: break-word; }
-        .contact-qr { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 28px; }
+        .contact-qr { display: flex; align-items: flex-start; justify-content: flex-end; align-self: end; flex-wrap: wrap; gap: 28px; }
         .contact-qr-item img { display: block; width: 118px; height: 118px; border: 1px solid var(--line); background: white; }
         .contact-qr-item span { display: block; font-size: 12px; margin-top: 10px; }
         .footer { width: min(100%, 1440px); padding: 0 clamp(24px, 5vw, 78px); margin: 0 auto; font-size: 11px; color: var(--dim); }
@@ -131,8 +140,8 @@
             .thumb-label { font-size: 10px; }
             .radio { padding-bottom: 80px; }
             .radio-heading { margin-bottom: 30px; }
-            .radio-tab, .radio-tab:first-child, .radio-tab:first-child[aria-selected="true"] { padding: 14px 7px 15px; }
-            .space-mark { transform: scale(.7); transform-origin: left center; height: 53px; width: 90px; margin: 0 0 4px; }
+            .radio-tab, .radio-tab:first-child, .radio-tab:first-child[aria-selected="true"] { padding: 12px 7px 13px; }
+            .space-mark { transform: scale(.8); transform-origin: left center; height: 40px; width: 72px; margin: 0 0 3px; }
             .tab-name { font-size: 15px; line-height: 1.13; min-height: 34px; overflow-wrap: normal; }
             .radio-tab small { font-size: 11px; letter-spacing: 0; }
             .radio-panel { grid-template-columns: minmax(0,1fr); gap: 32px; padding-top: 28px; }
@@ -144,12 +153,13 @@
             .radio-mobile-help { display: block; order: -1; color: var(--dim); font-size: 13px; line-height: 1.6; margin: 0; }
             .intro .section-header { margin-bottom: 32px; }
             .intro-spread { grid-template-columns: minmax(0,1fr); row-gap: 42px; }
-            .intro p { font-size: 17px; line-height: 1.9; }
-            .intro .en { font-size: 15px; line-height: 1.65; padding: 0; }
+            .intro-zh, .intro .en { display: block; }
+            .intro-spread .language-label { margin-bottom: 16px; }
+            .intro p { margin: 0 0 24px; font-size: 16px; line-height: 1.75; }
             .contact-row { grid-template-columns: minmax(0,1fr); margin-top: 20px; gap: 33px; }
             .footer { padding-inline: 20px; }
         }
-        @media (max-width: 350px) { .container { padding-inline: 14px; } .tab-name { font-size: 13px; } .header-links a { font-size: 11px; } .radio-tab small { font-size: 10px; } .space-mark { transform: scale(.58); } }
+        @media (max-width: 350px) { .container { padding-inline: 14px; } .tab-name { font-size: 13px; } .header-links a { font-size: 11px; } .radio-tab small { font-size: 10px; } .space-mark { transform: scale(.72); } }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
 </head>
@@ -166,7 +176,7 @@
         </div>
     </header>
     <section class="video-section" aria-labelledby="video-title">
-        <div class="section-header"><span class="section-number">01 /</span><h2 id="video-title">Moving image / 影像</h2><span class="section-meta">Video archive — 06</span></div>
+        <div class="section-header"><span class="section-number">01 /</span><h2 id="video-title">Visuals</h2><span class="section-meta">Video archive — 06</span></div>
         <div class="video-layout">
             <div class="video-feature">
             <div class="video-main" id="playerContainer">
@@ -207,7 +217,7 @@
     <section class="radio" id="radio" aria-labelledby="radio-title">
         <div class="radio-heading section-header">
             <span class="section-number">02 /</span>
-            <h2 id="radio-title">Radio / 电台</h2>
+            <h2 id="radio-title">Radio</h2>
             <span class="section-meta">Selected &amp; mixed by 2ero</span>
         </div>
         <div class="radio-tabs" role="tablist" aria-label="电台频道">
@@ -236,6 +246,7 @@
 <li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="positive" data-program="2506554851"><span><strong>洞</strong><small>Positive Space</small></span><time>1:14:15</time></button></li>
 <li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="positive" data-program="2504025817"><span><strong>晕眩</strong><small>Positive Space</small></span><time>1:18:47</time></button></li>
                 </ul>
+                <p class="radio-scroll-hint" id="radio-scroll-hint" hidden>滚动查看更多 / Scroll for more</p>
                 <p class="radio-empty" id="radio-empty" hidden>这个频道的节目尚未加入本站。</p>
                 <div class="radio-player" id="radio-player">
                     <iframe id="radio-frame" title="Neutral Space #002 网易云音频播放器" src="https://music.163.com/outchain/player?type=3&amp;id=3731920185&amp;auto=0&amp;height=66" loading="lazy" allow="autoplay"></iframe>
@@ -247,16 +258,16 @@
         </div>
     </section>
     <section class="intro" aria-labelledby="about-title">
-        <div class="section-header"><span class="section-number">03 /</span><h2 id="about-title">About / 关于</h2><span class="section-meta">Sound · Space · Perception</span></div>
+        <div class="section-header"><span class="section-number">03 /</span><h2 id="about-title">About</h2><span class="section-meta">Sound · Space · Perception</span></div>
         <div class="intro-spread"><div class="intro-zh" lang="zh-CN"><span class="language-label">ZH / 01</span>
         <p>2ero &#x81ea;&#x5e7c;&#x5b66;&#x4e60;&#x5c0f;&#x63d0;&#x7434;&#xff0c;&#x7535;&#x5b50;&#x97f3;&#x4e50;&#x8ba9;&#x4ed6;&#x91cd;&#x65b0;&#x5efa;&#x7acb;&#x4e86;&#x5bf9;&#x58f0;&#x97f3;&#x3001;&#x7a7a;&#x95f4;&#x4e0e;&#x611f;&#x77e5;&#x7684;&#x7406;&#x89e3;&#x3002;</p>
         <p>&#x4ed6;&#x7684;&#x97f3;&#x4e50;&#x5b9e;&#x8df5;&#x6839;&#x690d;&#x4e8e; Leftfield Electronic Music&#x3001;Bass Culture &#x4e0e; Experimental Club Sounds&#xff0c;&#x5728; Techno&#x3001;Bass Music&#x3001;IDM&#x3001;Dub &#x4e0e; Ambient &#x4e4b;&#x95f4;&#x81ea;&#x7531;&#x6e38;&#x8d70;&#x3002;</p>
         <p>&#x4f5c;&#x4e3a; OFlowers &#x4e0e; OFlowers Surfskate Club &#x7684;&#x521b;&#x59cb;&#x4eba;&#xff0c;&#x4ed6;&#x957f;&#x671f;&#x81f4;&#x529b;&#x4e8e;&#x63a8;&#x52a8;&#x8fd0;&#x52a8;&#x6587;&#x5316;&#x3001;&#x7535;&#x5b50;&#x97f3;&#x4e50;&#x4e0e;&#x9752;&#x5e74;&#x793e;&#x7fa4;&#x4e4b;&#x95f4;&#x7684;&#x878d;&#x5408;&#x53d1;&#x5c55;&#x3002;</p>
         </div>
-        <div class="en" lang="en"><span class="language-label">EN / 02</span>Raised through years of classical violin training, 2ero discovered electronic music as a way to reshape his understanding of sound, space and perception. His practice draws from Leftfield Electronic Music, Bass Culture and Experimental Club Sounds &#x2014; moving freely between Techno, Bass Music, IDM, Dub and Ambient. As the founder of OFlowers and OFlowers Surfskate Club, he focuses on connecting movement, music and contemporary youth culture through community-driven projects and events.</div></div>
+        <div class="en" lang="en"><span class="language-label">EN / 02</span><p>Raised through years of classical violin training, 2ero discovered electronic music as a way to reshape his understanding of sound, space and perception.</p><p>His practice draws from Leftfield Electronic Music, Bass Culture and Experimental Club Sounds &#x2014; moving freely between Techno, Bass Music, IDM, Dub and Ambient.</p><p>As the founder of OFlowers and OFlowers Surfskate Club, he focuses on connecting movement, music and contemporary youth culture through community-driven projects and events.</p></div></div>
     </section>
     <section class="contact" aria-labelledby="contact-title">
-        <div class="section-header"><span class="section-number">04 /</span><h2 id="contact-title">Contact / 联系</h2><span class="section-meta">Elsewhere on the web</span></div>
+        <div class="section-header"><span class="section-number">04 /</span><h2 id="contact-title">Connect</h2><span class="section-meta">Elsewhere on the web</span></div>
         <div class="contact-row">
             <div class="contact-links">
                 <a href="https://www.instagram.com/2eroo_/" target="_blank">Instagram &#8599;</a>
@@ -301,6 +312,6 @@
         });
     });
 </script>
-<script src="radio.js?v=20261230-editorial"></script>
+<script src="radio.js?v=20261230-editorial-2"></script>
 </body>
 </html>
