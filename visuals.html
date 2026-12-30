@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visuals — 2ero</title>
+    <title>Video — 2ero</title>
     <meta name="description" content="2ero — music, radio and movement. Selected mixes, audiovisual archive and independent culture.">
     <link rel="stylesheet" href="site.css?v=20261230-pages-1">
     <style>
@@ -25,20 +25,20 @@
         <nav class="header-links" aria-label="Main navigation">
             <a href="./">About</a>
             <a href="radio.html">Radio</a>
-            <a href="visuals.html" aria-current="page">Visuals</a>
+            <a href="visuals.html" aria-current="page">Video</a>
             <a href="dates.html">Dates</a>
             <a href="connect.html">Connect</a>
         </nav>
     </header>
 <main>
     <section class="video-section" id="visuals" aria-labelledby="video-title">
-        <div class="section-header"><h2 id="video-title">Visuals</h2></div>
+        <div class="section-header"><h2 id="video-title">Video</h2></div>
         <div class="video-layout">
             <div class="video-feature">
             <div class="video-main" id="playerContainer">
                 <iframe id="mainPlayer" title="Selected video" src="https://player.bilibili.com/player.html?bvid=BV1CBYSzjEKq&page=1&high_quality=1&autoplay=0" allow="fullscreen; autoplay; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
-            <a class="mobile-video-play" id="video-direct" href="https://www.bilibili.com/video/BV1CBYSzjEKq/" target="_blank" rel="noopener noreferrer" aria-label="Open selected video 01 on Bilibili">
+            <a class="mobile-video-play" id="video-direct" href="https://www.bilibili.com/video/BV1CBYSzjEKq/" aria-label="Open selected video 01 on Bilibili">
                 <span class="play-icon" aria-hidden="true">▶</span><span>Open video ↗</span>
             </a>
             <div class="video-feature-caption"><span id="video-current" aria-live="polite">Selected film / 01</span></div>
@@ -83,6 +83,11 @@
     const thumbs = document.querySelectorAll('.video-thumb');
     thumbs.forEach(el => {
         el.addEventListener('click', () => {
+            if (window.matchMedia('(max-width: 720px)').matches) {
+                const bvid = new URL(el.dataset.src).searchParams.get('bvid');
+                window.location.assign('https://www.bilibili.com/video/' + bvid + '/');
+                return;
+            }
             thumbs.forEach(t => {
                 t.classList.remove('active');
                 t.setAttribute('aria-pressed', 'false');
