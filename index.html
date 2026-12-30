@@ -23,10 +23,8 @@
         button { font: inherit; color: inherit; }
         a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
         .container { width: min(100%, 1440px); margin-inline: auto; padding-inline: clamp(24px, 5vw, 78px); }
-        .header { min-height: 84px; display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; column-gap: 32px; border-bottom: 1px solid var(--ink); }
+        .header { min-height: 84px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 32px; border-bottom: 1px solid var(--ink); }
         .header-logo { width: max-content; font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif; font-weight: 500; font-size: 46px; line-height: 1; letter-spacing: .075em; text-decoration: none; }
-        .header-note { display: grid; font-size: 12px; line-height: 1.3; letter-spacing: .01em; }
-        .header-note span:last-child { margin-top: 3px; color: var(--dim); }
         .header-links { display: flex; gap: 26px; flex-wrap: wrap; }
         .header-links a { font-size: 12px; font-weight: 500; text-decoration: none; padding-block: 8px; }
         .header-links a:hover, .contact-links a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -95,7 +93,7 @@
         .radio [hidden] { display: none !important; }
         .intro { border-top: 1px solid var(--ink); padding: 24px 0 clamp(75px, 10vw, 140px); }
         .intro .section-header { margin-bottom: 50px; }
-        .intro-spread { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-rows: auto repeat(3, auto); column-gap: clamp(40px, 7vw, 104px); row-gap: 24px; align-items: stretch; }
+        .intro-spread { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-rows: auto repeat(3, auto); column-gap: clamp(32px, 5vw, 64px); row-gap: 18px; align-items: stretch; }
         .intro-zh, .intro .en { display: contents; }
         .intro-zh > * { grid-column: 1; }
         .intro .en > * { grid-column: 2; }
@@ -103,18 +101,15 @@
         .intro-spread p:nth-of-type(1) { grid-row: 2; }
         .intro-spread p:nth-of-type(2) { grid-row: 3; }
         .intro-spread p:nth-of-type(3) { grid-row: 4; }
-        .intro p { margin: 0; align-self: stretch; min-height: 0; font-size: 16px; line-height: 1.9; letter-spacing: .04em; text-wrap: balance; }
+        .intro p { margin: 0; align-self: stretch; min-height: 0; font-size: 13px; line-height: 1.9; letter-spacing: .04em; text-wrap: balance; }
         .intro p:last-child { margin-bottom: 0; }
         .intro-zh p:last-child { max-inline-size: min(100%,25em); }
         .intro .en { color: var(--ink); }
         .intro .en p { letter-spacing: .06em; }
         .language-label { display: block; margin-bottom: 16px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
-        .profile-note { width: min(100%, 420px); margin: clamp(64px, 8vw, 112px) auto 0; }
-        .profile-portrait { margin: 0 auto 25px; width: 108px; }
-        .profile-portrait img { width: 108px; height: 124px; object-fit: cover; object-position: 50% 42%; display: block; filter: grayscale(1); }
-        .profile-sheet { border: 1px solid var(--line); padding: 34px 38px 38px; background: transparent; }
-        .profile-sheet h3 { margin: 0 0 14px; font-size: 14px; font-weight: 600; letter-spacing: .065em; line-height: 1.5; }
-        .profile-sheet p { margin: 0; font-size: 13px; line-height: 1.9; letter-spacing: .065em; text-wrap: pretty; }
+        .profile-note { width: min(100%, 940px); margin: 0 auto; border: 1px solid var(--line); padding: clamp(36px, 5vw, 64px); }
+        .profile-portrait { margin: 0 0 28px; width: 100px; }
+        .profile-portrait img { width: 100px; height: 134px; object-fit: cover; object-position: 50% 42%; display: block; filter: grayscale(1); }
         .contact { border-top: 1px solid var(--ink); padding: 24px 0 75px;}
         .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 8vw, 100px); margin-top: 46px; }
         .contact-links { display: grid; }
@@ -135,7 +130,6 @@
             .container { padding-inline: 20px; }
             .header { grid-template-columns: 1fr auto; min-height: unset; gap: 15px; padding-top: 22px; }
             .header-logo { font-size: 42px; }
-            .header-note { text-align: right; font-size: 11px; }
             .header-links { grid-column: 1/-1; gap: 0; justify-content: space-between; }
             .header-links a { min-height: 44px; padding: 10px 0; font-size: 12px; }
             .section-header { grid-template-columns: max-content minmax(0,1fr); gap: 5px 12px; margin-bottom: 22px; }
@@ -165,13 +159,60 @@
             .intro-zh, .intro .en { display: block; }
             .intro-spread .language-label { margin-bottom: 16px; }
             .intro p { margin: 0 0 24px; font-size: 15px; line-height: 1.9; text-wrap: pretty; }
-            .profile-note { margin-top: 56px; }
-            .profile-sheet { padding: 27px 25px 31px; }
-            .profile-sheet p { font-size: 13px; line-height: 1.9; }
+            .profile-note { padding: 24px; }
             .contact-row { grid-template-columns: minmax(0,1fr); margin-top: 20px; gap: 33px; }
             .footer { padding-inline: 20px; }
         }
-        @media (max-width: 350px) { .container { padding-inline: 14px; } .tab-name { font-size: 13px; } .header-links a { font-size: 11px; } .radio-tab small { font-size: 10px; } .space-mark { transform: scale(.72); } }
+        @media (max-width: 640px) {
+            body { font-size: 12px; }
+            .container { padding-inline: 24px; }
+            .header { padding-top: 13px; gap: 2px; }
+            .header-logo { font-size: 24px; }
+            .header-links a { font-size: 10px; min-height: 44px; display: flex; align-items: center; }
+            .section-header { grid-template-columns: max-content minmax(0,1fr) auto; gap: 6px; margin-bottom: 16px; }
+            .section-header h2 { font-size: 13px; letter-spacing: 0; }
+            .section-number, .section-meta { font-size: 9px; }
+            .section-meta { grid-column: auto; text-align: right; }
+            .video-section { padding: 26px 0 24px; }
+            .video-layout { row-gap: 18px; }
+            .video-feature-caption { font-size: 10px; }
+            .video-sidebar { gap: 9px; }
+            .archive-label, .thumb-label { font-size: 9px; }
+            .thumb-label { padding: 5px 0; }
+            .radio { padding: 17px 0 46px; }
+            .radio-heading { margin-bottom: 18px; }
+            .radio-tab, .radio-tab:first-child, .radio-tab:first-child[aria-selected="true"] { padding: 9px 7px 10px; gap: 4px; }
+            .space-mark { transform: scale(.60); width: 40px; height: 32px; margin: 2px 0 0; }
+            .tab-num { font-size: 9px; }
+            .tab-name { font-size: 11px; letter-spacing: -.015em; min-height: 24px; }
+            .radio-tab small { font-size: 10px; }
+            .radio-panel { gap: 19px; padding-top: 18px; }
+            .radio-description p { font-size: 11px; line-height: 1.75; }
+            .radio-description .radio-en { font-size: 10px; margin-top: 8px; }
+            .radio-episodes { --episode-row-height: 58px; }
+            .radio-episode strong { font-size: 11px; }
+            .radio-episode small, .radio-episode time, .radio-scroll-hint { font-size: 10px; }
+            .radio-player { margin-top: 16px; }
+            .radio-player-caption, .radio-mobile-help { font-size: 10px; }
+            .intro { padding: 17px 0 46px; }
+            .intro .section-header { margin-bottom: 18px; }
+            .profile-note { padding: 24px 22px; }
+            .profile-portrait { width: 72px; margin-bottom: 20px; }
+            .profile-portrait img { width: 72px; height: 96px; }
+            .intro-spread { row-gap: 22px; }
+            .intro-spread .language-label { font-size: 9px; margin-bottom: 10px; }
+            .intro p { font-size: 11.5px; line-height: 1.9; margin-bottom: 14px; }
+            .contact { padding: 17px 0 40px; }
+            .contact-row { margin-top: 14px; gap: 24px; }
+            .contact-links a { font-size: 12px; padding: 5px 0; }
+            .contact-links .handle { font-size: 10px; margin: 0 0 10px; }
+            .contact-qr { gap: 16px; }
+            .contact-qr-item img { width: 90px; height: 90px; }
+            .contact-qr-item span, .footer { font-size: 10px; }
+            .footer { padding-inline: 24px; }
+            .footer p { padding: 15px 0 23px; }
+        }
+        @media (max-width: 350px) { .container, .footer { padding-inline: 17px; } .profile-note { padding: 20px 17px; } .tab-name { font-size: 10px; } }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
 </head>
@@ -179,7 +220,6 @@
 <div class="container">
     <header class="header">
         <a href="/" class="header-logo" aria-label="2ero — Home">2ero</a>
-        <div class="header-note" aria-label="Music, radio and movement"><span>Music, radio &amp; movement.</span><span>独立电子音乐 / 2ero</span></div>
         <div class="header-links">
             <a href="#radio">Radio</a>
             <a href="https://www.instagram.com/2eroo_/" target="_blank">Instagram</a>
@@ -271,19 +311,15 @@
     </section>
     <section class="intro" aria-labelledby="about-title">
         <div class="section-header"><span class="section-number">03 /</span><h2 id="about-title">About</h2><span class="section-meta">Sound · Space · Perception</span></div>
+        <div class="profile-note">
+            <figure class="profile-portrait"><img src="portrait-2ero.jpg" alt="Portrait of 2ero" width="100" height="134" loading="lazy"></figure>
         <div class="intro-spread"><div class="intro-zh" lang="zh-CN"><span class="language-label">ZH / 01</span>
         <p>2ero &#x81ea;&#x5e7c;&#x5b66;&#x4e60;&#x5c0f;&#x63d0;&#x7434;&#xff0c;&#x7535;&#x5b50;&#x97f3;&#x4e50;&#x8ba9;&#x4ed6;&#x91cd;&#x65b0;&#x5efa;&#x7acb;&#x4e86;&#x5bf9;&#x58f0;&#x97f3;&#x3001;&#x7a7a;&#x95f4;&#x4e0e;&#x611f;&#x77e5;&#x7684;&#x7406;&#x89e3;&#x3002;</p>
         <p>&#x4ed6;&#x7684;&#x97f3;&#x4e50;&#x5b9e;&#x8df5;&#x6839;&#x690d;&#x4e8e; Leftfield Electronic Music&#x3001;Bass Culture &#x4e0e; Experimental Club Sounds&#xff0c;&#x5728; Techno&#x3001;Bass Music&#x3001;IDM&#x3001;Dub &#x4e0e; Ambient &#x4e4b;&#x95f4;&#x81ea;&#x7531;&#x6e38;&#x8d70;&#x3002;</p>
         <p>&#x4f5c;&#x4e3a; OFlowers &#x4e0e; OFlowers Surfskate Club &#x7684;&#x521b;&#x59cb;&#x4eba;&#xff0c;&#x4ed6;&#x957f;&#x671f;&#x81f4;&#x529b;&#x4e8e;&#x63a8;&#x52a8;&#x8fd0;&#x52a8;&#x6587;&#x5316;&#x3001;&#x7535;&#x5b50;&#x97f3;&#x4e50;&#x4e0e;&#x9752;&#x5e74;&#x793e;&#x7fa4;&#x4e4b;&#x95f4;&#x7684;&#x878d;&#x5408;&#x53d1;&#x5c55;&#x3002;</p>
         </div>
         <div class="en" lang="en"><span class="language-label">EN / 02</span><p>Raised through years of classical violin training, 2ero discovered electronic music as a way to reshape his understanding of sound, space and perception.</p><p>His practice draws from Leftfield Electronic Music, Bass Culture and Experimental Club Sounds &#x2014; moving freely between Techno, Bass Music, IDM, Dub and Ambient.</p><p>As the founder of OFlowers and OFlowers Surfskate Club, he focuses on connecting movement, music and contemporary youth culture through community-driven projects and events.</p></div></div>
-        <aside class="profile-note" aria-labelledby="profile-name" lang="en">
-            <figure class="profile-portrait"><img src="portrait-2ero.jpg" alt="Portrait of 2ero" width="108" height="124" loading="lazy"></figure>
-            <div class="profile-sheet">
-                <h3 id="profile-name">2ero</h3>
-                <p>Music, radio and movement. His practice explores sound, space and perception through leftfield electronic music, bass culture and experimental club sounds.</p>
-            </div>
-        </aside>
+        </div>
     </section>
     <section class="contact" aria-labelledby="contact-title">
         <div class="section-header"><span class="section-number">04 /</span><h2 id="contact-title">Connect</h2><span class="section-meta">Elsewhere on the web</span></div>
