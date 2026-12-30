@@ -90,7 +90,10 @@
             selectChannel(tabs[next]);
         });
     });
-    episodes.forEach(episode => episode.addEventListener('click', () => selectProgram(episode.dataset.program)));
+    episodes.forEach(episode => {
+        episode.addEventListener('click', () => selectProgram(episode.dataset.program));
+        episode.addEventListener('focus', () => revealEpisode(episode));
+    });
     window.addEventListener('resize', updateScrollHint);
     updateScrollHint();
 })();
