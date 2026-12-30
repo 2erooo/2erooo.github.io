@@ -3,314 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2ero</title>
+    <title>About — 2ero</title>
     <meta name="description" content="2ero — music, radio and movement. Selected mixes, audiovisual archive and independent culture.">
-    <style>
-        :root {
-            --paper: #eeeee9;
-            --ink: #1a1b17;
-            --dim: #5e615a;
-            --line: #b7bab1;
-            --accent: #53624c;
-            --face: "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-            --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-            --display: Georgia, "Times New Roman", serif;
-        }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--face); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-        a { color: inherit; }
-        button { font: inherit; color: inherit; }
-        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-        .container { width: min(100%, 1440px); margin-inline: auto; padding-inline: clamp(24px, 5vw, 78px); }
-        .header { min-height: 84px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 32px; border-bottom: 1px solid var(--ink); }
-        .header-logo { width: max-content; font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif; font-weight: 500; font-size: 46px; line-height: 1; letter-spacing: .075em; text-decoration: none; }
-        .header-links { display: flex; gap: 26px; flex-wrap: wrap; }
-        .header-links a { font-size: 12px; font-weight: 500; text-decoration: none; padding-block: 8px; }
-        .header-links a:hover, .contact-links a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-        .section-header { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; align-items: baseline; column-gap: 14px; margin-bottom: 30px; }
-        .section-number, .section-meta { font-family: var(--mono); font-size: 11px; line-height: 1.5; letter-spacing: .015em; color: var(--dim); }
-        .section-header h2, .radio-heading h2 { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: -.04em; }
-        .section-meta { text-align: right; }
-        .video-section { padding: clamp(45px, 7vw, 102px) 0 clamp(36px, 5vw, 62px); }
-        .video-layout { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(210px, .9fr); align-items: start; column-gap: clamp(25px, 5vw, 78px); }
-        .video-feature { min-width: 0; }
-        .video-main { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #191a18; }
-        .video-main iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-        .video-feature-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); margin-top: 15px; padding-top: 10px; font-size: 12px; color: var(--dim); }
-        .video-index { min-width: 0; }
-        .archive-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; font-family: var(--mono); font-size: 11px; }
-        .archive-label span:last-child { color: var(--dim); }
-        .video-sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
-        .video-thumb { appearance: none; display: block; width: 100%; min-width: 0; padding: 0; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer; text-align: left; }
-        .video-thumb .thumb-frame { pointer-events: none; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #d1d2cb; overflow: hidden; }
-        .video-thumb iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
-        .video-thumb .thumb-overlay { position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: 21px; background: #15161144; opacity: 0; transition: opacity .15s ease; }
-        .video-thumb:hover .thumb-overlay, .video-thumb:focus-visible .thumb-overlay { opacity: 1; }
-        .thumb-label { display: flex; justify-content: space-between; gap: 5px; font-family: var(--mono); font-size: 11px; padding: 8px 0; color: var(--dim); }
-        .video-thumb.active { border-top: 2px solid var(--ink); }
-        .video-thumb.active .thumb-label { color: var(--ink); }
-        .video-thumb.active .thumb-label::after { content: "●"; font-family: var(--face); font-size: 9px; color: var(--accent); }
-        .radio { border-top: 1px solid var(--ink); padding: 24px 0 clamp(78px, 11vw, 150px); scroll-margin-top: 24px; }
-        .radio-heading { margin-bottom: 46px; }
-        .radio-tabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--ink); }
-        .radio-tab { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; border: 0; border-right: 1px solid var(--line); padding: 17px clamp(12px, 2.1vw, 32px) 18px; background: transparent; cursor: pointer; text-align: left; }
-        .radio-tab:first-child { padding-left: 0; }
-        .radio-tab:last-child { border-right: 0; }
-        .tab-num { font-family: var(--mono); font-size: 11px; color: var(--dim); }
-        .space-mark { position: relative; display: block; width: 72px; height: 45px; margin: 7px 0 10px; color: var(--ink); }
-        .space-mark::before { content: ""; position: absolute; width: 40px; height: 40px; top: 3px; left: 0; border: 1px solid currentColor; border-radius: 50%; box-sizing: border-box; }
-        .space-mark.positive::before { background: currentColor; }
-        .space-mark.neutral::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-        .space-mark.negative::before { background: transparent; }
-        .radio-tab[aria-selected="true"] { background: #dfe2d8; }
-        .radio-tab:first-child[aria-selected="true"] { background: linear-gradient(to right,#dfe2d8 0 100%); padding-left: 15px; }
-        .radio-tab[aria-selected="true"] .space-mark { color: var(--accent); }
-        .radio-tab[aria-selected="true"]::after { content: ""; position: absolute; height: 3px; background: var(--accent); bottom: 0; left: 0; right: 0; }
-        .tab-name { display: block; font-size: clamp(14px, 1.4vw, 18px); font-weight: 500; letter-spacing: -.055em; line-height: 1.1; }
-        .radio-tab small { display: block; font-size: 11px; font-weight: 400; color: var(--dim); }
-        .radio-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: clamp(30px, 8vw, 112px); padding-top: 44px; }
-        .radio-description p { margin: 0; max-width: 32em; font-size: 14px; line-height: 1.8; }
-        .radio-description .radio-en { font-size: 12px; color: var(--dim); margin-top: 16px; line-height: 1.6; }
-        .radio-listening { min-width: 0; }
-        .radio-episodes { --episode-row-height: 70px; margin: 0; padding: 0 8px 0 0; list-style: none; height: calc(2 * var(--episode-row-height)); overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent; scrollbar-gutter: stable; }
-        .radio-episodes li { height: var(--episode-row-height); scroll-snap-align: start; }
-        .radio-scroll-hint { margin: 8px 0 0; font-family: var(--face); font-size: 11px; color: var(--dim); }
-        .radio .radio-scroll-hint[hidden] { display: block !important; visibility: hidden; }
-        .radio-episode { width: 100%; height: var(--episode-row-height); display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 0; border-bottom: 1px solid var(--line); padding: 8px 2px; background: transparent; text-align: left; cursor: pointer; }
-        .radio-episode > span { min-width: 0; }
-        .radio-episode strong { font-weight: 500; font-size: 14px; line-height: 1.25; letter-spacing: -.025em; }
-        .radio-episode small { display: block; color: var(--dim); font-size: 11px; line-height: 1.3; margin-top: 3px; }
-        .radio-episode time { font-family: var(--mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
-        .radio-episode[aria-pressed="true"] strong::before { content: "●"; font-size: 9px; margin-right: 9px; color: var(--accent); vertical-align: 2px; }
-        .radio-episode:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-        .radio-player { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
-        .radio-player iframe { display: block; width: 100%; height: 86px; border: 0; }
-        .radio-player-caption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--dim); }
-        .radio-listen-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
-        .radio-mobile-help { display: none; }
-        .radio-empty { color: var(--dim); font-size: 14px; }
-        .radio [hidden] { display: none !important; }
-        .intro { border-top: 1px solid var(--ink); padding: 24px 0 clamp(75px, 10vw, 140px); }
-        .intro .section-header { margin-bottom: 50px; }
-        .intro-spread { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-rows: auto repeat(3, auto); column-gap: clamp(32px, 5vw, 64px); row-gap: 18px; align-items: stretch; }
-        .intro-zh, .intro .en { display: contents; }
-        .intro-zh > * { grid-column: 1; }
-        .intro .en > * { grid-column: 2; }
-        .intro-spread .language-label { grid-row: 1; margin-bottom: 0; }
-        .intro-spread p:nth-of-type(1) { grid-row: 2; }
-        .intro-spread p:nth-of-type(2) { grid-row: 3; }
-        .intro-spread p:nth-of-type(3) { grid-row: 4; }
-        .intro p { margin: 0; align-self: stretch; min-height: 0; font-size: 13px; line-height: 1.9; letter-spacing: .04em; text-wrap: balance; }
-        .intro p:last-child { margin-bottom: 0; }
-        .intro-zh p:last-child { max-inline-size: min(100%,25em); }
-        .intro .en { color: var(--ink); }
-        .intro .en p { letter-spacing: .06em; }
-        .language-label { display: block; margin-bottom: 16px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
-        .profile-note { width: min(100%, 940px); margin: 0 auto; border: 1px solid var(--line); padding: clamp(36px, 5vw, 64px); }
-        .profile-portrait { margin: 0 0 28px; width: 100px; }
-        .profile-portrait img { width: 100px; height: 134px; object-fit: cover; object-position: 50% 42%; display: block; filter: grayscale(1); }
-        .contact { border-top: 1px solid var(--ink); padding: 24px 0 75px;}
-        .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 8vw, 100px); margin-top: 46px; }
-        .contact-links { display: grid; }
-        .contact-links a { width: fit-content; font-size: 18px; text-decoration: none; font-weight: 500; letter-spacing: -.02em; }
-        .contact-links .handle { font-family: var(--mono); font-size: 12px; color: var(--dim); margin: 4px 0 19px; word-break: break-word; }
-        .contact-qr { display: flex; align-items: flex-start; justify-content: flex-end; align-self: end; flex-wrap: wrap; gap: 28px; }
-        .contact-qr-item img { display: block; width: 118px; height: 118px; border: 1px solid var(--line); background: white; }
-        .contact-qr-item span { display: block; font-size: 12px; margin-top: 10px; }
-        .footer { width: min(100%, 1440px); padding: 0 clamp(24px, 5vw, 78px); margin: 0 auto; font-size: 11px; color: var(--dim); }
-        .footer p { margin: 0; padding: 20px 0 32px; border-top: 1px solid var(--line); }
-        .footer a { text-decoration: none; }
-        @media (max-width: 950px) {
-            .header-links { gap: 16px; }
-            .video-layout { grid-template-columns: minmax(0, 1.6fr) minmax(210px,1fr); column-gap: 22px; }
-            .video-sidebar { gap: 12px 9px; }
-        }
-        @media (max-width: 720px) {
-            .container { padding-inline: 20px; }
-            .header { grid-template-columns: 1fr auto; min-height: unset; gap: 15px; padding-top: 22px; }
-            .header-logo { font-size: 42px; }
-            .header-links { grid-column: 1/-1; gap: 0; justify-content: space-between; }
-            .header-links a { min-height: 44px; padding: 10px 0; font-size: 12px; }
-            .section-header { grid-template-columns: max-content minmax(0,1fr); gap: 5px 12px; margin-bottom: 22px; }
-            .section-header h2 { font-size: 19px; }
-            .section-meta { grid-column: 2; text-align: left; font-size: 11px; }
-            .video-section { padding: 42px 0 36px; }
-            .video-layout { grid-template-columns: minmax(0,1fr); row-gap: 29px; }
-            .video-index { min-width: 0; }
-            .video-sidebar { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 9px; }
-            .video-feature-caption { font-size: 11px; margin-top: 10px; }
-            .thumb-label { font-size: 10px; }
-            .radio { padding-bottom: 80px; }
-            .radio-heading { margin-bottom: 30px; }
-            .radio-tab, .radio-tab:first-child, .radio-tab:first-child[aria-selected="true"] { padding: 12px 7px 13px; }
-            .space-mark { transform: scale(.8); transform-origin: left center; height: 40px; width: 72px; margin: 0 0 3px; }
-            .tab-name { font-size: 14px; line-height: 1.13; min-height: 32px; overflow-wrap: normal; }
-            .radio-tab small { font-size: 10px; letter-spacing: 0; }
-            .radio-panel { grid-template-columns: minmax(0,1fr); gap: 32px; padding-top: 28px; }
-            .radio-description p { font-size: 14px; max-width: unset; }
-            .radio-description .radio-en { font-size: 12px; margin-top: 12px; }
-            .radio-player-caption { order: -2; display: block; }
-            .radio-player-caption > span { display: none; }
-            .radio-listen-link { width: 100%; justify-content: center; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; }
-            .radio-mobile-help { display: block; order: -1; color: var(--dim); font-size: 13px; line-height: 1.6; margin: 0; }
-            .intro .section-header { margin-bottom: 32px; }
-            .intro-spread { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; row-gap: 42px; }
-            .intro-zh, .intro .en { display: block; }
-            .intro-spread .language-label { margin-bottom: 16px; }
-            .intro p { margin: 0 0 24px; font-size: 15px; line-height: 1.9; text-wrap: pretty; }
-            .profile-note { padding: 24px; }
-            .contact-row { grid-template-columns: minmax(0,1fr); margin-top: 20px; gap: 33px; }
-            .footer { padding-inline: 20px; }
-        }
-        @media (max-width: 640px) {
-            body { font-size: 12px; }
-            .container { padding-inline: 24px; }
-            .header { padding-top: 13px; gap: 2px; }
-            .header-logo { font-size: 24px; }
-            .header-links a { font-size: 10px; min-height: 44px; display: flex; align-items: center; }
-            .section-header { grid-template-columns: max-content minmax(0,1fr) auto; gap: 6px; margin-bottom: 16px; }
-            .section-header h2 { font-size: 13px; letter-spacing: 0; }
-            .section-number, .section-meta { font-size: 9px; }
-            .section-meta { grid-column: auto; text-align: right; }
-            .video-section { padding: 26px 0 24px; }
-            .video-layout { row-gap: 18px; }
-            .video-feature-caption { font-size: 10px; }
-            .video-sidebar { gap: 9px; }
-            .archive-label, .thumb-label { font-size: 9px; }
-            .thumb-label { padding: 5px 0; }
-            .radio { padding: 17px 0 46px; }
-            .radio-heading { margin-bottom: 18px; }
-            .radio-tab, .radio-tab:first-child, .radio-tab:first-child[aria-selected="true"] { padding: 9px 7px 10px; gap: 4px; }
-            .space-mark { transform: scale(.60); width: 40px; height: 32px; margin: 2px 0 0; }
-            .tab-num { font-size: 9px; }
-            .tab-name { font-size: 11px; letter-spacing: -.015em; min-height: 24px; }
-            .radio-tab small { font-size: 10px; }
-            .radio-panel { gap: 19px; padding-top: 18px; }
-            .radio-description p { font-size: 11px; line-height: 1.75; }
-            .radio-description .radio-en { font-size: 10px; margin-top: 8px; }
-            .radio-episodes { --episode-row-height: 58px; }
-            .radio-episode strong { font-size: 11px; }
-            .radio-episode small, .radio-episode time, .radio-scroll-hint { font-size: 10px; }
-            .radio-player { margin-top: 16px; }
-            .radio-player-caption, .radio-mobile-help { font-size: 10px; }
-            .intro { padding: 17px 0 46px; }
-            .intro .section-header { margin-bottom: 18px; }
-            .profile-note { padding: 24px 22px; }
-            .profile-portrait { width: 72px; margin-bottom: 20px; }
-            .profile-portrait img { width: 72px; height: 96px; }
-            .intro-spread { row-gap: 22px; }
-            .intro-spread .language-label { font-size: 9px; margin-bottom: 10px; }
-            .intro p { font-size: 11.5px; line-height: 1.9; margin-bottom: 14px; }
-            .contact { padding: 17px 0 40px; }
-            .contact-row { margin-top: 14px; gap: 24px; }
-            .contact-links a { font-size: 12px; padding: 5px 0; }
-            .contact-links .handle { font-size: 10px; margin: 0 0 10px; }
-            .contact-qr { gap: 16px; }
-            .contact-qr-item img { width: 90px; height: 90px; }
-            .contact-qr-item span, .footer { font-size: 10px; }
-            .footer { padding-inline: 24px; }
-            .footer p { padding: 15px 0 23px; }
-        }
-        @media (max-width: 350px) { .container, .footer { padding-inline: 17px; } .profile-note { padding: 20px 17px; } .tab-name { font-size: 10px; } }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-    </style>
+    <link rel="stylesheet" href="site.css?v=20261230-pages-1">
+    <script>
+        const oldPageLinks = { 'radio':'radio.html', 'radio-title':'radio.html', 'radio-panel':'radio.html', 'radio-episodes':'radio.html', 'tab-positive':'radio.html#tab-positive', 'tab-neutral':'radio.html#tab-neutral', 'tab-negative':'radio.html#tab-negative', 'visuals':'visuals.html', 'video':'visuals.html', 'video-title':'visuals.html', 'playlist':'visuals.html', 'playerContainer':'visuals.html', 'connect':'connect.html', 'contact':'connect.html', 'contact-title':'connect.html', 'about-title':'#about' };
+        const oldLink = oldPageLinks[location.hash.slice(1)];
+        if (oldLink) location.replace(oldLink);
+    </script>
 </head>
 <body>
 <div class="container">
     <header class="header">
-        <a href="/" class="header-logo" aria-label="2ero — Home">2ero</a>
-        <div class="header-links">
-            <a href="#radio">Radio</a>
-            <a href="https://www.instagram.com/2eroo_/" target="_blank">Instagram</a>
-            <a href="https://soundcloud.com/defen-waste" target="_blank">SoundCloud</a>
-            <a href="https://linktr.ee/2ero" target="_blank">Linktree</a>
-        </div>
+        <a href="./" class="header-logo" aria-label="2ero — Home">2ero</a>
+        <nav class="header-links" aria-label="Main navigation">
+            <a href="./" aria-current="page">About</a>
+            <a href="radio.html">Radio</a>
+            <a href="visuals.html">Visuals</a>
+            <a href="connect.html">Connect</a>
+        </nav>
     </header>
-    <section class="video-section" aria-labelledby="video-title">
-        <div class="section-header"><span class="section-number">01 /</span><h2 id="video-title">Visuals</h2><span class="section-meta">Video archive — 06</span></div>
-        <div class="video-layout">
-            <div class="video-feature">
-            <div class="video-main" id="playerContainer">
-                <iframe id="mainPlayer" title="Selected video" src="https://player.bilibili.com/player.html?bvid=BV1CBYSzjEKq&page=1&high_quality=1&autoplay=0" allowfullscreen loading="lazy"></iframe>
-            </div>
-            <div class="video-feature-caption"><span id="video-current" aria-live="polite">Selected film / 01</span></div>
-            </div>
-            <div class="video-index"><div class="archive-label"><span>INDEX</span><span>01 — 06</span></div>
-            <div class="video-sidebar" id="playlist">
-                <button class="video-thumb active" type="button" data-src="https://player.bilibili.com/player.html?bvid=BV1CBYSzjEKq&page=1&high_quality=1&autoplay=0" data-index="01" aria-label="Select video 01" aria-pressed="true">
-                    <span class="thumb-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1CBYSzjEKq&page=1&high_quality=1&autoplay=0" loading="lazy" tabindex="-1" title="Video 01 preview" aria-hidden="true"></iframe><span class="thumb-overlay" aria-hidden="true">&#9654;</span></span>
-                    <span class="thumb-label">01 / Video</span>
-                </button>
-                <button class="video-thumb" type="button" data-src="https://player.bilibili.com/player.html?bvid=BV1bhZHB9EB4&page=1&high_quality=1&autoplay=0" data-index="02" aria-label="Select video 02" aria-pressed="false">
-                    <span class="thumb-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1bhZHB9EB4&page=1&high_quality=1&autoplay=0" loading="lazy" tabindex="-1" title="Video 02 preview" aria-hidden="true"></iframe><span class="thumb-overlay" aria-hidden="true">&#9654;</span></span>
-                    <span class="thumb-label">02 / Video</span>
-                </button>
-                <button class="video-thumb" type="button" data-src="https://player.bilibili.com/player.html?bvid=BV1G37v6eE1t&page=1&high_quality=1&autoplay=0" data-index="03" aria-label="Select video 03" aria-pressed="false">
-                    <span class="thumb-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1G37v6eE1t&page=1&high_quality=1&autoplay=0" loading="lazy" tabindex="-1" title="Video 03 preview" aria-hidden="true"></iframe><span class="thumb-overlay" aria-hidden="true">&#9654;</span></span>
-                    <span class="thumb-label">03 / Video</span>
-                </button>
-                <button class="video-thumb" type="button" data-src="https://player.bilibili.com/player.html?bvid=BV1MpZ4BvEWR&page=1&high_quality=1&autoplay=0" data-index="04" aria-label="Select video 04" aria-pressed="false">
-                    <span class="thumb-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1MpZ4BvEWR&page=1&high_quality=1&autoplay=0" loading="lazy" tabindex="-1" title="Video 04 preview" aria-hidden="true"></iframe><span class="thumb-overlay" aria-hidden="true">&#9654;</span></span>
-                    <span class="thumb-label">04 / Video</span>
-                </button>
-                <button class="video-thumb" type="button" data-src="https://player.bilibili.com/player.html?bvid=BV1BqraYAEwN&page=1&high_quality=1&autoplay=0" data-index="05" aria-label="Select video 05" aria-pressed="false">
-                    <span class="thumb-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1BqraYAEwN&page=1&high_quality=1&autoplay=0" loading="lazy" tabindex="-1" title="Video 05 preview" aria-hidden="true"></iframe><span class="thumb-overlay" aria-hidden="true">&#9654;</span></span>
-                    <span class="thumb-label">05 / Video</span>
-                </button>
-                <button class="video-thumb" type="button" data-src="https://player.bilibili.com/player.html?bvid=BV1q5X2YeECx&page=1&high_quality=1&autoplay=0" data-index="06" aria-label="Select video 06" aria-pressed="false">
-                    <span class="thumb-frame"><iframe src="https://player.bilibili.com/player.html?bvid=BV1q5X2YeECx&page=1&high_quality=1&autoplay=0" loading="lazy" tabindex="-1" title="Video 06 preview" aria-hidden="true"></iframe><span class="thumb-overlay" aria-hidden="true">&#9654;</span></span>
-                    <span class="thumb-label">06 / Video</span>
-                </button>
-            </div>
-            </div>
-        </div>
-    </section>
-    <section class="radio" id="radio" aria-labelledby="radio-title">
-        <div class="radio-heading section-header">
-            <span class="section-number">02 /</span>
-            <h2 id="radio-title">Radio</h2>
-            <span class="section-meta">Selected &amp; mixed by 2ero</span>
-        </div>
-        <div class="radio-tabs" role="tablist" aria-label="电台频道">
-            <button class="radio-tab" id="tab-positive" type="button" role="tab" aria-selected="false" aria-controls="radio-panel" tabindex="-1" data-channel="positive" aria-label="Positive Space，结构与秩序"><span class="tab-num" aria-hidden="true">01</span><span class="space-mark positive" aria-hidden="true"></span><span class="tab-name">Positive Space</span><small>结构与秩序</small></button>
-            <button class="radio-tab" id="tab-neutral" type="button" role="tab" aria-selected="true" aria-controls="radio-panel" tabindex="0" data-channel="neutral" aria-label="Neutral Space，平衡与流动"><span class="tab-num" aria-hidden="true">02</span><span class="space-mark neutral" aria-hidden="true"></span><span class="tab-name">Neutral Space</span><small>平衡与流动</small></button>
-            <button class="radio-tab" id="tab-negative" type="button" role="tab" aria-selected="false" aria-controls="radio-panel" tabindex="-1" data-channel="negative" aria-label="Negative Space，留白与纵深"><span class="tab-num" aria-hidden="true">03</span><span class="space-mark negative" aria-hidden="true"></span><span class="tab-name">Negative Space</span><small>留白与纵深</small></button>
-        </div>
-        <div class="radio-panel" id="radio-panel" role="tabpanel" aria-labelledby="tab-neutral" tabindex="0">
-            <div class="radio-description" aria-live="polite">
-                <p id="radio-description-zh">在规整与错位之间，寻找流动中的平衡。碎拍交织，节奏轻盈游移，为意料之外的转向留下空间。</p>
-                <p class="radio-en" id="radio-description-en" lang="en">Between regular patterns and rhythmic shifts, balance emerges through movement. Broken beats intertwine, rhythms move playfully, and unexpected turns find room to unfold.</p>
-            </div>
-            <div class="radio-listening">
-                <ul class="radio-episodes" id="radio-episodes" aria-label="Neutral Space 节目">
-                    <li><button class="radio-episode" type="button" aria-pressed="true" data-channel="neutral" data-program="3731920185"><span><strong>Neutral Space #002</strong><small>Neither here nor there.</small></span><time>1:08:21</time></button></li>
-                    <li><button class="radio-episode" type="button" aria-pressed="false" data-channel="neutral" data-program="3731702831"><span><strong>Neutral Space #001</strong><small>从冰冰老师的新歌开始。</small></span><time>1:00:47</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="negative" data-program="3058668016"><span><strong>reflexion #01</strong><small>Negative Space</small></span><time>1:26:22</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="negative" data-program="3056596982"><span><strong>Vagary</strong><small>Negative Space</small></span><time>1:04:44</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="negative" data-program="2545297315"><span><strong>Time Distortion</strong><small>Negative Space</small></span><time>0:59:18</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="negative" data-program="2542830793"><span><strong>Spring Dream</strong><small>Negative Space</small></span><time>1:05:20</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="negative" data-program="2542807786"><span><strong>Walking in the valley</strong><small>Negative Space</small></span><time>1:20:11</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="negative" data-program="2542827772"><span><strong>A breeze ruffled the surface of the lake.</strong><small>Negative Space</small></span><time>1:06:34</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="negative" data-program="2542867568"><span><strong>wandering</strong><small>Negative Space</small></span><time>0:54:19</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="positive" data-program="2517928884"><span><strong>màn yán</strong><small>Positive Space</small></span><time>0:53:23</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="positive" data-program="2510977188"><span><strong>异刻</strong><small>Positive Space</small></span><time>1:01:50</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="positive" data-program="2506554851"><span><strong>洞</strong><small>Positive Space</small></span><time>1:14:15</time></button></li>
-<li hidden><button class="radio-episode" type="button" aria-pressed="false" data-channel="positive" data-program="2504025817"><span><strong>晕眩</strong><small>Positive Space</small></span><time>1:18:47</time></button></li>
-                </ul>
-                <p class="radio-scroll-hint" id="radio-scroll-hint" hidden>滚动查看更多 / Scroll for more</p>
-                <p class="radio-empty" id="radio-empty" hidden>这个频道的节目尚未加入本站。</p>
-                <div class="radio-player" id="radio-player">
-                    <iframe id="radio-frame" title="Neutral Space #002 网易云音频播放器" src="https://music.163.com/outchain/player?type=3&amp;id=3731920185&amp;auto=0&amp;height=66" loading="lazy" allow="autoplay"></iframe>
-                    <div class="radio-player-caption"><span>选好节目后，点击播放器的 ▶ 收听</span><a class="radio-listen-link" id="radio-source" href="https://music.163.com/program?id=3731920185" target="_blank" rel="noopener noreferrer">在网易云打开本期 ↗</a></div>
-                    <p class="radio-mobile-help">如果下方播放器没有响应，请点上方按钮前往网易云收听。</p>
-                </div>
-                <noscript><p><a href="https://music.163.com/program?id=3731702831">收听 Neutral Space #001</a></p></noscript>
-            </div>
-        </div>
-    </section>
-    <section class="intro" aria-labelledby="about-title">
-        <div class="section-header"><span class="section-number">03 /</span><h2 id="about-title">About</h2><span class="section-meta">Sound · Space · Perception</span></div>
+<main>
+    <section class="intro" id="about" aria-labelledby="about-title">
+        <div class="section-header"><span class="section-number">01 /</span><h2 id="about-title">About</h2><span class="section-meta">Sound · Space · Perception</span></div>
         <div class="profile-note">
             <figure class="profile-portrait"><img src="portrait-2ero.jpg" alt="Portrait of 2ero" width="100" height="134" loading="lazy"></figure>
         <div class="intro-spread"><div class="intro-zh" lang="zh-CN"><span class="language-label">ZH / 01</span>
@@ -321,52 +36,11 @@
         <div class="en" lang="en"><span class="language-label">EN / 02</span><p>Raised through years of classical violin training, 2ero discovered electronic music as a way to reshape his understanding of sound, space and perception.</p><p>His practice draws from Leftfield Electronic Music, Bass Culture and Experimental Club Sounds &#x2014; moving freely between Techno, Bass Music, IDM, Dub and Ambient.</p><p>As the founder of OFlowers and OFlowers Surfskate Club, he focuses on connecting movement, music and contemporary youth culture through community-driven projects and events.</p></div></div>
         </div>
     </section>
-    <section class="contact" aria-labelledby="contact-title">
-        <div class="section-header"><span class="section-number">04 /</span><h2 id="contact-title">Connect</h2><span class="section-meta">Elsewhere on the web</span></div>
-        <div class="contact-row">
-            <div class="contact-links">
-                <a href="https://www.instagram.com/2eroo_/" target="_blank">Instagram &#8599;</a>
-                <div class="handle">@2eroo_</div>
-                <a href="https://soundcloud.com/defen-waste" target="_blank">SoundCloud &#8599;</a>
-                <div class="handle">soundcloud.com/defen-waste</div>
-                <a href="https://linktr.ee/2ero" target="_blank">Linktree &#8599;</a>
-                <div class="handle">All platforms &amp; links</div>
-                <a href="https://space.bilibili.com/353791121" target="_blank">Bilibili &#8599;</a>
-                <div class="handle">Bilibili Space</div>
-            </div>
-            <div class="contact-qr">
-                <div class="contact-qr-item">
-                    <img src="qr-wechat.jpg" alt="WeChat">
-                    <span>WeChat</span>
-                </div>
-                <div class="contact-qr-item">
-                    <img src="qr-xiaohongshu.jpg" alt="&#x5c0f;&#x7ea2;&#x4e66;">
-                    <span>&#x5c0f;&#x7ea2;&#x4e66;</span>
-                </div>
-            </div>
-        </div>
-    </section>
+</main>
 </div>
 <footer class="footer">
     <p>&#x00a9; 2026 2ero &#x00b7; <a href="https://www.instagram.com/2eroo_/" target="_blank">Instagram</a> &#x00b7; <a href="https://soundcloud.com/defen-waste" target="_blank">SoundCloud</a> &#x00b7; <a href="https://space.bilibili.com/353791121" target="_blank">Bilibili</a></p>
 </footer>
-<script>
-    const player = document.getElementById('mainPlayer');
-    const thumbs = document.querySelectorAll('.video-thumb');
-    thumbs.forEach(el => {
-        el.addEventListener('click', () => {
-            thumbs.forEach(t => {
-                t.classList.remove('active');
-                t.setAttribute('aria-pressed', 'false');
-            });
-            el.classList.add('active');
-            el.setAttribute('aria-pressed', 'true');
-            document.getElementById('video-current').textContent = 'Selected film / ' + el.dataset.index;
-            player.title = 'Selected video ' + el.dataset.index;
-            player.src = el.dataset.src;
-        });
-    });
-</script>
-<script src="radio.js?v=20261230-editorial-3"></script>
+
 </body>
 </html>
