@@ -6,6 +6,17 @@
     <title>Visuals — 2ero</title>
     <meta name="description" content="2ero — music, radio and movement. Selected mixes, audiovisual archive and independent culture.">
     <link rel="stylesheet" href="site.css?v=20261230-pages-1">
+    <style>
+        .mobile-video-play { display: none; }
+        @media (max-width: 720px) {
+            .video-main { display: none; }
+            .video-thumb .thumb-frame { display: none; }
+            .video-thumb { min-height: 44px; display: flex; align-items: center; }
+            .video-thumb .thumb-label { width: 100%; }
+            .mobile-video-play { display: flex; aspect-ratio: 16 / 9; background: #dfe2d8; color: var(--ink); align-items: center; justify-content: center; flex-direction: column; gap: 12px; font-size: 11px; text-decoration: none; }
+            .mobile-video-play .play-icon { border: 1px solid var(--ink); width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; font-size: 15px; padding-left: 2px; }
+        }
+    </style>
 </head>
 <body>
 <div class="container">
@@ -15,18 +26,22 @@
             <a href="./">About</a>
             <a href="radio.html">Radio</a>
             <a href="visuals.html" aria-current="page">Visuals</a>
+            <a href="dates.html">Dates</a>
             <a href="connect.html">Connect</a>
         </nav>
     </header>
 <main>
     <section class="video-section" id="visuals" aria-labelledby="video-title">
-        <div class="section-header"><span class="section-number">03 /</span><h2 id="video-title">Visuals</h2><span class="section-meta">Video archive — 06</span></div>
+        <div class="section-header"><h2 id="video-title">Visuals</h2></div>
         <div class="video-layout">
             <div class="video-feature">
             <div class="video-main" id="playerContainer">
                 <iframe id="mainPlayer" title="Selected video" src="https://player.bilibili.com/player.html?bvid=BV1CBYSzjEKq&page=1&high_quality=1&autoplay=0" allow="fullscreen; autoplay; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
-            <div class="video-feature-caption"><span id="video-current" aria-live="polite">Selected film / 01</span><a class="video-direct" id="video-direct" href="https://www.bilibili.com/video/BV1CBYSzjEKq/" target="_blank" rel="noopener noreferrer">Open video ↗</a></div>
+            <a class="mobile-video-play" id="video-direct" href="https://www.bilibili.com/video/BV1CBYSzjEKq/" target="_blank" rel="noopener noreferrer" aria-label="Open selected video 01 on Bilibili">
+                <span class="play-icon" aria-hidden="true">▶</span><span>Open video ↗</span>
+            </a>
+            <div class="video-feature-caption"><span id="video-current" aria-live="polite">Selected film / 01</span></div>
             </div>
             <div class="video-index"><div class="archive-label"><span>INDEX</span><span>01 — 06</span></div>
             <div class="video-sidebar" id="playlist">
@@ -79,6 +94,7 @@
             player.src = el.dataset.src;
             const bvid = new URL(el.dataset.src).searchParams.get("bvid");
             document.getElementById("video-direct").href = "https://www.bilibili.com/video/" + bvid + "/";
+            document.getElementById("video-direct").setAttribute("aria-label", "Open selected video " + el.dataset.index + " on Bilibili");
         });
     });
 </script>

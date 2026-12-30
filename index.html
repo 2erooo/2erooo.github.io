@@ -7,10 +7,21 @@
     <meta name="description" content="2ero — music, radio and movement. Selected mixes, audiovisual archive and independent culture.">
     <link rel="stylesheet" href="site.css?v=20261230-pages-1">
     <script>
-        const oldPageLinks = { 'radio':'radio.html', 'radio-title':'radio.html', 'radio-panel':'radio.html', 'radio-episodes':'radio.html', 'tab-positive':'radio.html#tab-positive', 'tab-neutral':'radio.html#tab-neutral', 'tab-negative':'radio.html#tab-negative', 'visuals':'visuals.html', 'video':'visuals.html', 'video-title':'visuals.html', 'playlist':'visuals.html', 'playerContainer':'visuals.html', 'connect':'connect.html', 'contact':'connect.html', 'contact-title':'connect.html', 'about-title':'#about' };
-        const oldLink = oldPageLinks[location.hash.slice(1)];
-        if (oldLink) location.replace(oldLink);
+        const oldPageLinks = { 'radio':'radio.html', 'radio-title':'radio.html', 'radio-panel':'radio.html', 'radio-episodes':'radio.html', 'tab-positive':'radio.html#tab-positive', 'tab-neutral':'radio.html#tab-neutral', 'tab-negative':'radio.html#tab-negative', 'visuals':'visuals.html', 'video':'visuals.html', 'video-title':'visuals.html', 'playlist':'visuals.html', 'playerContainer':'visuals.html', 'dates':'dates.html', 'connect':'connect.html', 'contact':'connect.html', 'contact-title':'connect.html', 'about-title':'#about' };
+        function routeLegacyHash() {
+            const oldLink = oldPageLinks[location.hash.slice(1)];
+            if (oldLink) location.replace(oldLink);
+        }
+        routeLegacyHash();
+        window.addEventListener("hashchange", routeLegacyHash);
     </script>
+    <style>
+        @media (max-width: 640px) {
+            .profile-portrait { width: 132px; }
+            .profile-portrait img { width: 132px; height: 170px; }
+            .intro p { font-size: 10.5px; line-height: 1.9; }
+        }
+    </style>
 </head>
 <body>
 <div class="container">
@@ -20,12 +31,13 @@
             <a href="./" aria-current="page">About</a>
             <a href="radio.html">Radio</a>
             <a href="visuals.html">Visuals</a>
+            <a href="dates.html">Dates</a>
             <a href="connect.html">Connect</a>
         </nav>
     </header>
 <main>
     <section class="intro" id="about" aria-labelledby="about-title">
-        <div class="section-header"><span class="section-number">01 /</span><h2 id="about-title">About</h2><span class="section-meta">Sound · Space · Perception</span></div>
+        <div class="section-header"><h2 id="about-title">About</h2></div>
         <div class="profile-note">
             <figure class="profile-portrait"><img src="portrait-2ero.jpg" alt="Portrait of 2ero" width="100" height="134" loading="lazy"></figure>
         <div class="intro-spread"><div class="intro-zh" lang="zh-CN"><span class="language-label">ZH / 01</span>

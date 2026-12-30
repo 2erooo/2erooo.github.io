@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dates — 2ero</title>
+    <meta name="description" content="2ero — music, radio and movement. Selected mixes, audiovisual archive and independent culture.">
+    <link rel="stylesheet" href="site.css?v=20261230-pages-1">
+    <style>
+        .dates { padding: 24px 0 75px; }
+        .dates-list { max-width: 920px; margin: 0 auto; }
+        .dates-list h3 { font-weight: 500; font-size: 14px; margin: 0 0 18px; }
+        .dates-empty { font-size: 13px; color: var(--dim); margin: 0 0 50px; }
+        .date-entry { display: grid; grid-template-columns: 125px minmax(0, 1fr) minmax(0, .7fr) 24px; gap: 24px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; }
+        .date-entry:last-child { border-bottom: 1px solid var(--line); }
+        .date-entry:hover .date-event { text-decoration: underline; text-underline-offset: 4px; }
+        .date-entry time { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+        .date-event { font-size: 14px; font-weight: 500; }
+        .date-venue { font-size: 12px; color: var(--dim); }
+        .date-arrow { text-align: right; }
+        @media (max-width: 640px) {
+            .dates { padding-bottom: 46px; }
+            .dates-list h3 { font-size: 12px; margin-bottom: 12px; }
+            .dates-empty { font-size: 11px; margin-bottom: 30px; }
+            .date-entry { grid-template-columns: 68px minmax(0, 1fr) 14px; gap: 6px 10px; padding: 13px 0; }
+            .date-entry time { font-size: 10px; }
+            .date-event { font-size: 11px; }
+            .date-venue { grid-column: 2; font-size: 10px; }
+            .date-arrow { grid-column: 3; grid-row: 1; font-size: 11px; }
+            .header-links { gap: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <a href="./" class="header-logo" aria-label="2ero — Home">2ero</a>
+        <nav class="header-links" aria-label="Main navigation">
+            <a href="./">About</a>
+            <a href="radio.html">Radio</a>
+            <a href="visuals.html">Visuals</a>
+            <a href="dates.html" aria-current="page">Dates</a>
+            <a href="connect.html">Connect</a>
+        </nav>
+    </header>
+<main>
+    <section class="dates" id="dates" aria-labelledby="dates-title">
+        <div class="section-header"><span class="section-number">04 /</span><h2 id="dates-title">Dates</h2></div>
+        <div class="dates-list">
+            <h3>Upcoming</h3>
+            <p class="dates-empty">No upcoming dates announced.</p>
+            <h3>Past / Selected dates</h3>
+            <a class="date-entry" href="https://ra.co/events/2057692" target="_blank" rel="noopener noreferrer">
+                <time datetime="2024-12-06">2024.12.06</time><span class="date-event">SOF·Festival 2024 | Changsha</span><span class="date-venue">Yóu Chǎng 油厂, Changsha</span><span class="date-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="date-entry" href="https://ra.co/events/1943744" target="_blank" rel="noopener noreferrer">
+                <time datetime="2024-06-21">2024.06.21</time><span class="date-event">明日莲花 PRES. WALIPINI W/T.BB</span><span class="date-venue">Riff Changsha, Changsha</span><span class="date-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </section>
+</main>
+</div>
+<footer class="footer">
+    <p>&#x00a9; 2026 2ero &#x00b7; <a href="https://www.instagram.com/2eroo_/" target="_blank">Instagram</a> &#x00b7; <a href="https://soundcloud.com/defen-waste" target="_blank">SoundCloud</a> &#x00b7; <a href="https://space.bilibili.com/353791121" target="_blank">Bilibili</a></p>
+</footer>
+
+</body>
+</html>
