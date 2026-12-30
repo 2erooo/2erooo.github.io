@@ -13,6 +13,14 @@
         .dates-empty { font-size: 13px; color: var(--dim); margin: 0 0 50px; }
         .date-entry { display: grid; grid-template-columns: 125px minmax(0, 1fr) minmax(0, .7fr) 24px; gap: 24px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; }
         .date-entry:last-child { border-bottom: 1px solid var(--line); }
+        .poster-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 38px 24px; margin-bottom: 55px; }
+        .poster-entry { text-decoration: none; display: grid; align-content: start; gap: 6px; min-width: 0; border-top: 1px solid var(--line); padding-top: 8px; }
+        .poster-image { aspect-ratio: 3 / 4; display: flex; align-items: flex-start; justify-content: center; background: transparent; margin-bottom: 8px; }
+        .poster-image img { display: block; max-width: 100%; width: 100%; height: 100%; object-fit: contain; object-position: top center; }
+        .poster-entry time { font-size: 11px; font-family: var(--mono); color: var(--dim); }
+        .poster-title { font-size: 13px; font-weight: 500; line-height: 1.4; }
+        .poster-venue { font-size: 11px; color: var(--dim); line-height: 1.4; }
+        .poster-entry:hover .poster-title { text-decoration: underline; text-underline-offset: 3px; }
         .date-entry:hover .date-event { text-decoration: underline; text-underline-offset: 4px; }
         .date-entry time { font-family: var(--mono); font-size: 12px; color: var(--dim); }
         .date-event { font-size: 14px; font-weight: 500; }
@@ -20,6 +28,11 @@
         .date-arrow { text-align: right; }
         @media (max-width: 640px) {
             .dates { padding-bottom: 46px; }
+            .poster-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 12px; margin-bottom: 36px; }
+            .poster-image { margin-bottom: 2px; }
+            .poster-entry { gap: 4px; }
+            .poster-title { font-size: 11px; }
+            .poster-entry time, .poster-venue { font-size: 10px; }
             .dates-list h3 { font-size: 12px; margin-bottom: 12px; }
             .dates-empty { font-size: 11px; margin-bottom: 30px; }
             .date-entry { grid-template-columns: 68px minmax(0, 1fr) 14px; gap: 6px 10px; padding: 13px 0; }
@@ -45,11 +58,83 @@
     </header>
 <main>
     <section class="dates" id="dates" aria-labelledby="dates-title">
-        <div class="section-header"><span class="section-number">04 /</span><h2 id="dates-title">Dates</h2></div>
+        <div class="section-header"><h2 id="dates-title">Dates</h2></div>
         <div class="dates-list">
             <h3>Upcoming</h3>
             <p class="dates-empty">No upcoming dates announced.</p>
             <h3>Past / Selected dates</h3>
+            <div class="poster-grid">
+            <a class="poster-entry" href="https://www.instagram.com/p/DhTecjon9lR/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-DhTecjon9lR.jpg" alt="nali pres. Haumea event poster, 2026.12.25" loading="lazy"></div>
+                <time datetime="2026-12-25">2026.12.25</time>
+                <span class="poster-title">nali pres. Haumea ↗</span>
+                <span class="poster-venue">Changsha · venue not publicly specified</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/DguDj8Jtama/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-DguDj8Jtama.jpg" alt="AcidosiS &amp; 2ERO event poster, 2026.12.11" loading="lazy"></div>
+                <time datetime="2026-12-11">2026.12.11</time>
+                <span class="poster-title">AcidosiS &amp; 2ERO ↗</span>
+                <span class="poster-venue">Yóu Chǎng 油厂, Changsha</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/DgcPcuNH850/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-DgcPcuNH850.jpg" alt="nali Takeover event poster, 2026.12.04–06" loading="lazy"></div>
+                <time datetime="2026-12-04">2026.12.04–06</time>
+                <span class="poster-title">nali Takeover ↗</span>
+                <span class="poster-venue">AURUA 糖舍, Yangshuo</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/Df1kRftH4wJ/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-Df1kRftH4wJ.jpg" alt="nali pres. Emily Jeanne event poster, 2026.11.20" loading="lazy"></div>
+                <time datetime="2026-11-20">2026.11.20</time>
+                <span class="poster-title">nali pres. Emily Jeanne ↗</span>
+                <span class="poster-venue">Stereo.52, Guangzhou</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/De5ie0LBQAO/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-De5ie0LBQAO.jpg" alt="All Hallow’s Eve · A-Tweed event poster, 2026.10.31" loading="lazy"></div>
+                <time datetime="2026-10-31">2026.10.31</time>
+                <span class="poster-title">All Hallow’s Eve · A-Tweed ↗</span>
+                <span class="poster-venue">Yóu Chǎng 油厂, Changsha</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/DePXJsXKCP5/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-DePXJsXKCP5.jpg" alt="RIFF Invites Solma event poster, 2026.10.10" loading="lazy"></div>
+                <time datetime="2026-10-10">2026.10.10</time>
+                <span class="poster-title">RIFF Invites Solma ↗</span>
+                <span class="poster-venue">RIFF, Changsha</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/Ddi2LerH4cM/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-Ddi2LerH4cM.jpg" alt="nali Ship event poster, 2026.09.26" loading="lazy"></div>
+                <time datetime="2026-09-26">2026.09.26</time>
+                <span class="poster-title">nali Ship ↗</span>
+                <span class="poster-venue">Yóu Chǎng 油厂, Changsha</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/DdOgMsJKLKQ/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-DdOgMsJKLKQ.jpg" alt="RIFF × SleepyHead · K.O.P.32 event poster, 2026.09.18" loading="lazy"></div>
+                <time datetime="2026-09-18">2026.09.18</time>
+                <span class="poster-title">RIFF × SleepyHead · K.O.P.32 ↗</span>
+                <span class="poster-venue">RIFF, Changsha</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/Dc0QfkEKE4B/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-Dc0QfkEKE4B.jpg" alt="RIFF Invites Zara event poster, 2026.09.05" loading="lazy"></div>
+                <time datetime="2026-09-05">2026.09.05</time>
+                <span class="poster-title">RIFF Invites Zara ↗</span>
+                <span class="poster-venue">RIFF, Changsha</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/DZtxTXaRkyu/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-DZtxTXaRkyu.jpg" alt="Liminal Dreams × nali event poster, 2026.06.27" loading="lazy"></div>
+                <time datetime="2026-06-27">2026.06.27</time>
+                <span class="poster-title">Liminal Dreams × nali ↗</span>
+                <span class="poster-venue">住山·老房子, Changsha</span>
+            </a>
+            <a class="poster-entry" href="https://www.instagram.com/p/DYmc439gdMi/" target="_blank" rel="noopener noreferrer">
+                <div class="poster-image"><img src="poster-DYmc439gdMi.jpg" alt="nali pres. Human Space Machine event poster, 2026.05.30" loading="lazy"></div>
+                <time datetime="2026-05-30">2026.05.30</time>
+                <span class="poster-title">nali pres. Human Space Machine ↗</span>
+                <span class="poster-venue">RIFF, Changsha</span>
+            </a>
+            </div>
+            <h3 class="other-listings">Other selected listings</h3>
+            <a class="date-entry" href="https://www.instagram.com/p/Dd4KBMLm-dr/" target="_blank" rel="noopener noreferrer">
+                <time datetime="2026-10-02">2026.10.02</time><span class="date-event">RIFF Invites Yonti</span><span class="date-venue">RIFF, Changsha</span><span class="date-arrow" aria-hidden="true">↗</span>
+            </a>
             <a class="date-entry" href="https://ra.co/events/2057692" target="_blank" rel="noopener noreferrer">
                 <time datetime="2024-12-06">2024.12.06</time><span class="date-event">SOF·Festival 2024 | Changsha</span><span class="date-venue">Yóu Chǎng 油厂, Changsha</span><span class="date-arrow" aria-hidden="true">↗</span>
             </a>

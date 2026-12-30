@@ -16,6 +16,11 @@
         window.addEventListener("hashchange", routeLegacyHash);
     </script>
     <style>
+        .intro-spread { grid-template-rows: repeat(3, auto); }
+        .intro-spread p:nth-of-type(1) { grid-row: 1; }
+        .intro-spread p:nth-of-type(2) { grid-row: 2; }
+        .intro-spread p:nth-of-type(3) { grid-row: 3; }
+        @media (max-width: 720px) { .intro-spread { grid-template-rows: auto; } }
         @media (max-width: 640px) {
             .profile-portrait { width: 132px; }
             .profile-portrait img { width: 132px; height: 170px; }
@@ -40,12 +45,12 @@
         <div class="section-header"><h2 id="about-title">About</h2></div>
         <div class="profile-note">
             <figure class="profile-portrait"><img src="portrait-2ero.jpg" alt="Portrait of 2ero" width="100" height="134" loading="lazy"></figure>
-        <div class="intro-spread"><div class="intro-zh" lang="zh-CN"><span class="language-label">ZH / 01</span>
+        <div class="intro-spread"><div class="intro-zh" lang="zh-CN">
         <p>2ero &#x81ea;&#x5e7c;&#x5b66;&#x4e60;&#x5c0f;&#x63d0;&#x7434;&#xff0c;&#x7535;&#x5b50;&#x97f3;&#x4e50;&#x8ba9;&#x4ed6;&#x91cd;&#x65b0;&#x5efa;&#x7acb;&#x4e86;&#x5bf9;&#x58f0;&#x97f3;&#x3001;&#x7a7a;&#x95f4;&#x4e0e;&#x611f;&#x77e5;&#x7684;&#x7406;&#x89e3;&#x3002;</p>
         <p>&#x4ed6;&#x7684;&#x97f3;&#x4e50;&#x5b9e;&#x8df5;&#x6839;&#x690d;&#x4e8e; Leftfield Electronic Music&#x3001;Bass Culture &#x4e0e; Experimental Club Sounds&#xff0c;&#x5728; Techno&#x3001;Bass Music&#x3001;IDM&#x3001;Dub &#x4e0e; Ambient &#x4e4b;&#x95f4;&#x81ea;&#x7531;&#x6e38;&#x8d70;&#x3002;</p>
         <p>&#x4f5c;&#x4e3a; OFlowers &#x4e0e; OFlowers Surfskate Club &#x7684;&#x521b;&#x59cb;&#x4eba;&#xff0c;&#x4ed6;&#x957f;&#x671f;&#x81f4;&#x529b;&#x4e8e;&#x63a8;&#x52a8;&#x8fd0;&#x52a8;&#x6587;&#x5316;&#x3001;&#x7535;&#x5b50;&#x97f3;&#x4e50;&#x4e0e;&#x9752;&#x5e74;&#x793e;&#x7fa4;&#x4e4b;&#x95f4;&#x7684;&#x878d;&#x5408;&#x53d1;&#x5c55;&#x3002;</p>
         </div>
-        <div class="en" lang="en"><span class="language-label">EN / 02</span><p>Raised through years of classical violin training, 2ero discovered electronic music as a way to reshape his understanding of sound, space and perception.</p><p>His practice draws from Leftfield Electronic Music, Bass Culture and Experimental Club Sounds &#x2014; moving freely between Techno, Bass Music, IDM, Dub and Ambient.</p><p>As the founder of OFlowers and OFlowers Surfskate Club, he focuses on connecting movement, music and contemporary youth culture through community-driven projects and events.</p></div></div>
+        <div class="en" lang="en"><p>Raised through years of classical violin training, 2ero discovered electronic music as a way to reshape his understanding of sound, space and perception.</p><p>His practice draws from Leftfield Electronic Music, Bass Culture and Experimental Club Sounds &#x2014; moving freely between Techno, Bass Music, IDM, Dub and Ambient.</p><p>As the founder of OFlowers and OFlowers Surfskate Club, he focuses on connecting movement, music and contemporary youth culture through community-driven projects and events.</p></div></div>
         </div>
     </section>
 </main>
