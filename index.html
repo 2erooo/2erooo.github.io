@@ -16,15 +16,33 @@
         window.addEventListener("hashchange", routeLegacyHash);
     </script>
     <style>
-        .profile-note { border-color: transparent; }
-        .intro-spread { grid-template-rows: repeat(3, auto); }
+        .profile-note {
+            border-color: transparent;
+            width: min(100%, 1160px);
+            padding: clamp(18px, 3vw, 42px);
+            display: grid;
+            grid-template-columns: minmax(185px, 27%) minmax(0, 1fr);
+            gap: clamp(32px, 4vw, 64px);
+            align-items: start;
+        }
+        .profile-portrait { width: 100%; margin: 0; }
+        .profile-portrait img {
+            width: 100%; height: auto;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+        }
+        .intro-spread { grid-template-rows: repeat(3, auto); column-gap: clamp(24px, 3vw, 42px); }
         .intro-spread p:nth-of-type(1) { grid-row: 1; }
         .intro-spread p:nth-of-type(2) { grid-row: 2; }
         .intro-spread p:nth-of-type(3) { grid-row: 3; }
+        @media (max-width: 960px) {
+            .profile-note { grid-template-columns: 1fr; gap: 30px; }
+            .profile-portrait { width: min(45%, 250px); }
+        }
         @media (max-width: 720px) { .intro-spread { grid-template-rows: auto; } }
         @media (max-width: 640px) {
-            .profile-portrait { width: 132px; }
-            .profile-portrait img { width: 132px; height: 170px; }
+            .profile-note { padding: 12px 0 24px; gap: 26px; }
+            .profile-portrait { width: min(72%, 218px); }
             .intro p { font-size: 10.5px; line-height: 1.9; }
         }
     </style>
@@ -45,7 +63,7 @@
     <section class="intro" id="about" aria-labelledby="about-title">
         <div class="section-header"><h2 id="about-title">About</h2></div>
         <div class="profile-note">
-            <figure class="profile-portrait"><img src="portrait-2ero.jpg" alt="Portrait of 2ero" width="100" height="134" loading="lazy"></figure>
+            <figure class="profile-portrait"><img src="portrait-2ero.jpg" alt="Portrait of 2ero" width="300" height="400" loading="lazy"></figure>
         <div class="intro-spread"><div class="intro-zh" lang="zh-CN">
         <p>2ero &#x81ea;&#x5e7c;&#x5b66;&#x4e60;&#x5c0f;&#x63d0;&#x7434;&#xff0c;&#x7535;&#x5b50;&#x97f3;&#x4e50;&#x8ba9;&#x4ed6;&#x91cd;&#x65b0;&#x5efa;&#x7acb;&#x4e86;&#x5bf9;&#x58f0;&#x97f3;&#x3001;&#x7a7a;&#x95f4;&#x4e0e;&#x611f;&#x77e5;&#x7684;&#x7406;&#x89e3;&#x3002;</p>
         <p>&#x4ed6;&#x7684;&#x97f3;&#x4e50;&#x5b9e;&#x8df5;&#x6839;&#x690d;&#x4e8e; Leftfield Electronic Music&#x3001;Bass Culture &#x4e0e; Experimental Club Sounds&#xff0c;&#x5728; Techno&#x3001;Bass Music&#x3001;IDM&#x3001;Dub &#x4e0e; Ambient &#x4e4b;&#x95f4;&#x81ea;&#x7531;&#x6e38;&#x8d70;&#x3002;</p>
